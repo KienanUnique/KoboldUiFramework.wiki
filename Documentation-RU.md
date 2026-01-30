@@ -1,13 +1,4 @@
-<a name="top"></a>
 # Kobold UI — документация
-
-## Быстрая навигация
-- [[Start-Guide-RU|Стартовый гайд]]
-- [Что это и как устроено](#overview)
-- [Сервисы окон](#window-services)
-- [Анимации](#animations)
-- [Коллекции](#collections)
-- [Частые ошибки](#common-mistakes)
 
 ## Оглавление
 - [1) Что это и как устроено](#overview)
@@ -28,8 +19,6 @@ Kobold UI — это оконная система для менеджмента
 - **Окна** — контейнеры, которые регистрируют контроллеры.
 - **Контроллеры** управляют View и логикой.
 - **View** отвечают за визуальную часть и анимации.
-
-[↑ Наверх](#top)
 
 <a name="quick-start"></a>
 ## 2) Быстрый старт
@@ -92,8 +81,6 @@ public void ShowMainMenu()
     _localWindowsService.OpenWindow<MainMenuWindow>();
 }
 ```
-
-[↑ Наверх](#top)
 
 <a name="window-services"></a>
 ## 3) Сервисы окон и навигация
@@ -160,8 +147,6 @@ if (!_localWindowsService.IsOpened<MainMenuWindow>())
 _localWindowsService.CloseWindow(useBackLogicIgnorableChecks: false);
 ```
 
-[↑ Наверх](#top)
-
 <a name="windows-lifecycle"></a>
 ## 4) Окна и жизненный цикл
 Окно регистрирует контроллеры в `AddControllers()`:
@@ -192,8 +177,6 @@ public class MainMenuWindow : AWindow
 - `OnClose()` — при закрытии.
 - `OnFocusRemove()` — когда окно уходит в `NonFocused`.
 
-[↑ Наверх](#top)
-
 <a name="controllers"></a>
 ## 5) Контроллеры
 Подписки и логика — в `Initialize()`.  
@@ -212,8 +195,6 @@ protected override void OnOpen()
 }
 ```
 Примечание: UniRx используется только в sample. В реальном проекте можно подписывать кнопки обычным `onClick.AddListener`.
-
-[↑ Наверх](#top)
 
 <a name="views"></a>
 ## 6) Views
@@ -252,8 +233,6 @@ public class SettingsView : AUiAnimatedView
 
 ![](Images/animated_empty_view.jpg)
 
-[↑ Наверх](#top)
-
 <a name="animations"></a>
 ## 7) Анимации
 Готовые анимации:
@@ -279,8 +258,6 @@ public class SettingsView : AUiAnimatedView
 - `false` — переход считается завершённым сразу, следующее действие может начаться до окончания анимации.
 
 ![](Images/animations_parameters_and_links.jpg)
-
-[↑ Наверх](#top)
 
 <a name="collections"></a>
 ## 8) Коллекции
@@ -350,13 +327,9 @@ public class LevelItemView : AUiSimpleCollectionView
 ```
 Примечание: `OnClickAsObservable` — UniRx из sample.
 
-[↑ Наверх](#top)
-
 <a name="common-mistakes"></a>
 ## 9) Частые ошибки
 - Сервис окон не установлен (нет `LocalWindowsServiceInstaller` / `ProjectWindowsServiceInstaller`).
 - Не подключен `DefaultAnimationsInstaller`, но в анимациях включен default.
 - `CloseWindow()` ничего не делает — окно помечено как `IsBackLogicIgnorable`.
 - `OnOpen` вызывается и при возврате фокуса — не пересоздавайте данные без нужды.
-
-[↑ Наверх](#top)

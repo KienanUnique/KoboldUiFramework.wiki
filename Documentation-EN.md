@@ -1,13 +1,4 @@
-<a name="top"></a>
 # Kobold UI — Documentation
-
-## Quick nav
-- [[Start-Guide-EN|Start Guide]]
-- [Overview](#overview)
-- [Window services](#window-services)
-- [Animations](#animations)
-- [Collections](#collections)
-- [Common mistakes](#common-mistakes)
 
 ## Table of Contents
 - [1) What it is and how it works](#overview)
@@ -28,8 +19,6 @@ Kobold UI is a window system for managing UI windows.
 - **Windows** are containers that register controllers.
 - **Controllers** drive Views and logic.
 - **Views** handle visuals and animations.
-
-[↑ Back to top](#top)
 
 <a name="quick-start"></a>
 ## 2) Quick start
@@ -92,8 +81,6 @@ public void ShowMainMenu()
     _localWindowsService.OpenWindow<MainMenuWindow>();
 }
 ```
-
-[↑ Back to top](#top)
 
 <a name="window-services"></a>
 ## 3) Window services and navigation
@@ -160,8 +147,6 @@ If you need to close windows even when `IsBackLogicIgnorable = true`:
 _localWindowsService.CloseWindow(useBackLogicIgnorableChecks: false);
 ```
 
-[↑ Back to top](#top)
-
 <a name="windows-lifecycle"></a>
 ## 4) Windows and lifecycle
 A window registers controllers in `AddControllers()`:
@@ -192,8 +177,6 @@ Controller lifecycle:
 - `OnClose()` — on close.
 - `OnFocusRemove()` — when the window goes to `NonFocused`.
 
-[↑ Back to top](#top)
-
 <a name="controllers"></a>
 ## 5) Controllers
 Subscriptions and logic live in `Initialize()`.  
@@ -212,8 +195,6 @@ protected override void OnOpen()
 }
 ```
 Note: UniRx is used only in the sample. In real projects you can use standard `onClick.AddListener`.
-
-[↑ Back to top](#top)
 
 <a name="views"></a>
 ## 6) Views
@@ -252,8 +233,6 @@ Important: for `AnimatedEmptyView` to receive the window lifecycle, it must be a
 
 ![](Images/animated_empty_view.jpg)
 
-[↑ Back to top](#top)
-
 <a name="animations"></a>
 ## 7) Animations
 Built-in animations:
@@ -279,8 +258,6 @@ Animation settings:
 - `false` — the transition is considered complete immediately, and the next action may start before the animation ends.
 
 ![](Images/animations_parameters_and_links.jpg)
-
-[↑ Back to top](#top)
 
 <a name="collections"></a>
 ## 8) Collections
@@ -350,13 +327,9 @@ public class LevelItemView : AUiSimpleCollectionView
 ```
 Note: `OnClickAsObservable` is UniRx from the sample.
 
-[↑ Back to top](#top)
-
 <a name="common-mistakes"></a>
 ## 9) Common mistakes
 - Window services are not installed (no `LocalWindowsServiceInstaller` / `ProjectWindowsServiceInstaller`).
 - `DefaultAnimationsInstaller` is not connected while default animation parameters are enabled.
 - `CloseWindow()` does nothing because the window is marked `IsBackLogicIgnorable`.
 - `OnOpen` is called on focus return — do not recreate state unless needed.
-
-[↑ Back to top](#top)
