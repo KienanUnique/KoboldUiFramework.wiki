@@ -24,8 +24,6 @@ Kobold UI — это оконная система для менеджмента
 ## 2) Быстрый старт
 Минимальные шаги:
 
-Полный пошаговый гайд: [[Start-Guide-RU|Стартовый гайд]].
-
 1) **Поставить сервисы окон**
    - В сцене: `LocalWindowsServiceInstaller` (в SceneContext).
    - В проекте: `ProjectWindowsServiceInstaller` (в ProjectContext).

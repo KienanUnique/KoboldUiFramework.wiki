@@ -24,8 +24,6 @@ Kobold UI is a window system for managing UI windows.
 ## 2) Quick start
 Minimal steps:
 
-Full step-by-step guide: [[Start-Guide-EN|Start Guide]].
-
 1) **Install window services**
    - In the scene: `LocalWindowsServiceInstaller` (in SceneContext).
    - In the project: `ProjectWindowsServiceInstaller` (in ProjectContext).
