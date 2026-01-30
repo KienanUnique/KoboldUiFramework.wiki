@@ -176,4 +176,4 @@ Make sure the scene has an `EventSystem`, otherwise UI interactions will not wor
 ---
 
 ## Next
-Continue with the full documentation: [Documentation index](index).
+Continue with the full documentation: [[en/index|Documentation index]].

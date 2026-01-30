@@ -2,7 +2,7 @@
 # Kobold UI — Documentation
 
 ## Quick nav
-- [Start Guide](start-guide)
+- [[en/start-guide|Start Guide]]
 - [Overview](#overview)
 - [Window services](#window-services)
 - [Animations](#animations)
@@ -35,7 +35,7 @@ Kobold UI is a window system for managing UI windows.
 ## 2) Quick start
 Minimal steps:
 
-Full step-by-step guide: [Start Guide](start-guide).
+Full step-by-step guide: [[en/start-guide|Start Guide]].
 
 1) **Install window services**
    - In the scene: `LocalWindowsServiceInstaller` (in SceneContext).

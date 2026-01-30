@@ -2,14 +2,14 @@
 Documentation and guides for the Kobold UI plugin.
 
 ## Choose a language
-- [English](en/index)
-- [Русский](ru/index)
+- [[en/index|English]]
+- [[ru/index|Русский]]
 
 ## Quick links
-- [Start Guide (EN)](en/start-guide)
-- [Стартовый гайд (RU)](ru/start-guide)
-- [Documentation (EN)](en/index)
-- [Документация (RU)](ru/index)
+- [[en/start-guide|Start Guide (EN)]]
+- [[ru/start-guide|Стартовый гайд (RU)]]
+- [[en/index|Documentation (EN)]]
+- [[ru/index|Документация (RU)]]
 
 ## Installation
 Installation is documented in the main repository README: [KoboldUiFramework](https://github.com/KienanUnique/KoboldUiFramework).

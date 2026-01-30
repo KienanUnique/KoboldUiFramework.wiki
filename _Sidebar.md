@@ -1,19 +1,19 @@
 **EN**
-- [Home](Home)
-- [Start Guide](en/start-guide)
-- [Documentation](en/index)
-- [Overview](en/index#overview)
-- [Window Services](en/index#window-services)
-- [Animations](en/index#animations)
-- [Collections](en/index#collections)
-- [Common Mistakes](en/index#common-mistakes)
+- [[Home]]
+- [[en/start-guide|Start Guide]]
+- [[en/index|Documentation]]
+- [[en/index#overview|Overview]]
+- [[en/index#window-services|Window Services]]
+- [[en/index#animations|Animations]]
+- [[en/index#collections|Collections]]
+- [[en/index#common-mistakes|Common Mistakes]]
 
 **RU**
-- [Домой](Home)
-- [Стартовый гайд](ru/start-guide)
-- [Документация](ru/index)
-- [Что это и как устроено](ru/index#overview)
-- [Сервисы окон](ru/index#window-services)
-- [Анимации](ru/index#animations)
-- [Коллекции](ru/index#collections)
-- [Частые ошибки](ru/index#common-mistakes)
+- [[Home|Домой]]
+- [[ru/start-guide|Стартовый гайд]]
+- [[ru/index|Документация]]
+- [[ru/index#overview|Что это и как устроено]]
+- [[ru/index#window-services|Сервисы окон]]
+- [[ru/index#animations|Анимации]]
+- [[ru/index#collections|Коллекции]]
+- [[ru/index#common-mistakes|Частые ошибки]]
