@@ -176,4 +176,4 @@ Container.BindInterfacesTo<MyFirstWindowStarter>().AsSingle().NonLazy();
 ---
 
 ## Дальше
-Продолжить с полной документацией: [Документация](index.md).
+Продолжить с полной документацией: [Документация](index).
