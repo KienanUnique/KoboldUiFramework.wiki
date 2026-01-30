@@ -83,7 +83,7 @@ public class MyFirstWindow : AWindow
    - назначьте `myFirstView` в `MyFirstWindow`
 4) Сделайте prefab окна.
 
-<img src="../Images/StartGuide/start_guide_1.gif" width="1200" alt="Start guide step 1" />
+<img src="Images/StartGuide/start_guide_1.gif" width="1200" alt="Start guide step 1" />
 
 ---
 
@@ -110,7 +110,7 @@ public class MyFirstUiInstaller : ScriptableObjectInstaller
 }
 ```
 
-<img src="../Images/StartGuide/start_guide_2.gif" width="1200" alt="Start guide step 2" />
+<img src="Images/StartGuide/start_guide_2.gif" width="1200" alt="Start guide step 2" />
 
 ---
 
@@ -121,7 +121,7 @@ public class MyFirstUiInstaller : ScriptableObjectInstaller
    - `ProjectWindowsServiceInstaller`
    - `DefaultAnimationsInstaller`
 
-<img src="../Images/StartGuide/start_guide_3.gif" width="1200" alt="Start guide step 3" />
+<img src="Images/StartGuide/start_guide_3.gif" width="1200" alt="Start guide step 3" />
 
 ---
 
@@ -132,7 +132,7 @@ public class MyFirstUiInstaller : ScriptableObjectInstaller
    - `LocalWindowsServiceInstaller`
    - `MyFirstUiInstaller`
 
-<img src="../Images/StartGuide/start_guide_4.gif" width="1200" alt="Start guide step 4" />
+<img src="Images/StartGuide/start_guide_4.gif" width="1200" alt="Start guide step 4" />
 
 ---
 
@@ -171,9 +171,9 @@ Container.BindInterfacesTo<MyFirstWindowStarter>().AsSingle().NonLazy();
 Нажмите Play — окно должно открыться, кнопка **Close** закрывает его.
 Проверьте, что в сцене есть `EventSystem`, иначе взаимодействие с UI не будет работать.
 
-<img src="../Images/StartGuide/start_guide_5.gif" width="1200" alt="Start guide step 5" />
+<img src="Images/StartGuide/start_guide_5.gif" width="1200" alt="Start guide step 5" />
 
 ---
 
 ## Дальше
-Продолжить с полной документацией: [[ru/index|Документация]].
+Продолжить с полной документацией: [[Documentation-RU|Документация]].

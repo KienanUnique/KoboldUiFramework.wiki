@@ -83,7 +83,7 @@ Create a Canvas prefab that will be instantiated on startup and will serve as th
    - assign `myFirstView` in `MyFirstWindow`
 4) Create a window prefab.
 
-<img src="../Images/StartGuide/start_guide_1.gif" width="1200" alt="Start guide step 1" />
+<img src="Images/StartGuide/start_guide_1.gif" width="1200" alt="Start guide step 1" />
 
 ---
 
@@ -110,7 +110,7 @@ public class MyFirstUiInstaller : ScriptableObjectInstaller
 }
 ```
 
-<img src="../Images/StartGuide/start_guide_2.gif" width="1200" alt="Start guide step 2" />
+<img src="Images/StartGuide/start_guide_2.gif" width="1200" alt="Start guide step 2" />
 
 ---
 
@@ -121,7 +121,7 @@ In the project:
    - `ProjectWindowsServiceInstaller`
    - `DefaultAnimationsInstaller`
 
-<img src="../Images/StartGuide/start_guide_3.gif" width="1200" alt="Start guide step 3" />
+<img src="Images/StartGuide/start_guide_3.gif" width="1200" alt="Start guide step 3" />
 
 ---
 
@@ -132,7 +132,7 @@ In the scene:
    - `LocalWindowsServiceInstaller`
    - `MyFirstUiInstaller`
 
-<img src="../Images/StartGuide/start_guide_4.gif" width="1200" alt="Start guide step 4" />
+<img src="Images/StartGuide/start_guide_4.gif" width="1200" alt="Start guide step 4" />
 
 ---
 
@@ -171,9 +171,9 @@ Container.BindInterfacesTo<MyFirstWindowStarter>().AsSingle().NonLazy();
 Press Play — the window should open, and the **Close** button should close it.
 Make sure the scene has an `EventSystem`, otherwise UI interactions will not work.
 
-<img src="../Images/StartGuide/start_guide_5.gif" width="1200" alt="Start guide step 5" />
+<img src="Images/StartGuide/start_guide_5.gif" width="1200" alt="Start guide step 5" />
 
 ---
 
 ## Next
-Continue with the full documentation: [[en/index|Documentation index]].
+Continue with the full documentation: [[Documentation-EN|Documentation index]].

@@ -2,7 +2,7 @@
 # Kobold UI — документация
 
 ## Быстрая навигация
-- [[ru/start-guide|Стартовый гайд]]
+- [[Start-Guide-RU|Стартовый гайд]]
 - [Что это и как устроено](#overview)
 - [Сервисы окон](#window-services)
 - [Анимации](#animations)
@@ -35,7 +35,7 @@ Kobold UI — это оконная система для менеджмента
 ## 2) Быстрый старт
 Минимальные шаги:
 
-Полный пошаговый гайд: [[ru/start-guide|Стартовый гайд]].
+Полный пошаговый гайд: [[Start-Guide-RU|Стартовый гайд]].
 
 1) **Поставить сервисы окон**
    - В сцене: `LocalWindowsServiceInstaller` (в SceneContext).
@@ -250,7 +250,7 @@ public class SettingsView : AUiAnimatedView
 Важно: чтобы `AnimatedEmptyView` получал жизненный цикл окна, он должен быть добавлен в список
 `AnimatedEmptyViews` у окна (через AutoFill или вручную в инспекторе).
 
-![](../Images/animated_empty_view.jpg)
+![](Images/animated_empty_view.jpg)
 
 [↑ Наверх](#top)
 
@@ -278,7 +278,7 @@ public class SettingsView : AUiAnimatedView
 - `true` — система ждёт завершения анимации перед следующим действием в очереди.
 - `false` — переход считается завершённым сразу, следующее действие может начаться до окончания анимации.
 
-![](../Images/animations_parameters_and_links.jpg)
+![](Images/animations_parameters_and_links.jpg)
 
 [↑ Наверх](#top)
 
@@ -311,7 +311,7 @@ public class SettingsView : AUiAnimatedView
 2) В инспекторе укажите:
    - `prefab` элемента,
    - `collectionContainer` (куда инстансить).
-   - ![](../Images/collections_links.jpg)
+   - ![](Images/collections_links.jpg)
 3) В контроллере:
    - `collection.Clear()`
    - `collection.Create()` для каждого элемента

@@ -2,7 +2,7 @@
 # Kobold UI — Documentation
 
 ## Quick nav
-- [[en/start-guide|Start Guide]]
+- [[Start-Guide-EN|Start Guide]]
 - [Overview](#overview)
 - [Window services](#window-services)
 - [Animations](#animations)
@@ -35,7 +35,7 @@ Kobold UI is a window system for managing UI windows.
 ## 2) Quick start
 Minimal steps:
 
-Full step-by-step guide: [[en/start-guide|Start Guide]].
+Full step-by-step guide: [[Start-Guide-EN|Start Guide]].
 
 1) **Install window services**
    - In the scene: `LocalWindowsServiceInstaller` (in SceneContext).
@@ -250,7 +250,7 @@ A typical use case is a fade background for popup windows.
 Important: for `AnimatedEmptyView` to receive the window lifecycle, it must be added to the
 `AnimatedEmptyViews` list on the window (via AutoFill or manually in the inspector).
 
-![](../Images/animated_empty_view.jpg)
+![](Images/animated_empty_view.jpg)
 
 [↑ Back to top](#top)
 
@@ -278,7 +278,7 @@ Animation settings:
 - `true` — the system waits for the animation to finish before running the next queued action.
 - `false` — the transition is considered complete immediately, and the next action may start before the animation ends.
 
-![](../Images/animations_parameters_and_links.jpg)
+![](Images/animations_parameters_and_links.jpg)
 
 [↑ Back to top](#top)
 
@@ -311,7 +311,7 @@ Basic item methods:
 2) In the inspector set:
    - item `prefab`,
    - `collectionContainer` (where to instantiate).
-   - ![](../Images/collections_links.jpg)
+   - ![](Images/collections_links.jpg)
 3) In the controller:
    - `collection.Clear()`
    - `collection.Create()` for each item
