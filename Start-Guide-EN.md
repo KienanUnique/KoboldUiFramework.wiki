@@ -174,8 +174,3 @@ Press Play — the window should open, and the **Close** button should close it.
 Make sure the scene has an `EventSystem`, otherwise UI interactions will not work.
 
 <img src="Images/StartGuide/start_guide_5.gif" width="1200" alt="Start guide step 5" />
-
----
-
-## Next
-Continue with the full documentation: [[Documentation-EN|Documentation index]].
