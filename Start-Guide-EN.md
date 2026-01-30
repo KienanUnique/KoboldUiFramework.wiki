@@ -1,5 +1,7 @@
 # Start Guide
 
+Example project: https://github.com/KienanUnique/KoboldUiStartGuideExample
+
 Installation is documented in the main repository README: [KoboldUiFramework README](https://github.com/KienanUnique/KoboldUiFramework).
 
 ## Step 0. Install the plugin

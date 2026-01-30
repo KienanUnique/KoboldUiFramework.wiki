@@ -1,5 +1,7 @@
 # Стартовый гайд
 
+Пример проекта: https://github.com/KienanUnique/KoboldUiStartGuideExample
+
 Установка описана в README основного репозитория: [KoboldUiFramework](https://github.com/KienanUnique/KoboldUiFramework).
 
 ## Шаг 0. Установка плагина
