@@ -15,7 +15,7 @@
 ## 1) What it is and how it works
 Kobold UI is a window system for managing UI windows.
 
-- **Window services** manage the stack and navigation (`OpenWindow`, `CloseWindow`, `CloseToWindow`).
+- **Window services** manage the stack and navigation (`OpenWindow`, `CloseWindow`, `CloseToWindow`, `CloseAllWindows`).
 - **Windows** are containers that register controllers.
 - **Controllers** drive Views and logic.
 - **Views** handle visuals and animations.
@@ -86,6 +86,7 @@ Most commonly used:
 - `OpenWindow<T>()`
 - `CloseWindow()`
 - `CloseToWindow<T>()`
+- `CloseAllWindows()`
 - `CurrentWindow`
 - `IsOpened<T>()`
 
@@ -121,6 +122,21 @@ private void OnYesButtonClicked()
 ```
 Note: UniRx is used only in the sample for convenient subscriptions.
 
+### Close all windows
+```csharp
+private void OnResetUiButtonClick()
+{
+    _localWindowsService.CloseAllWindows();
+}
+```
+
+`CloseAllWindows` closes windows from top to bottom within the current service scope.
+
+- `onComplete` — called after the operation is finished.
+- `useBackLogicIgnorableChecks: true` (default) — stops at the first window marked `IsBackLogicIgnorable = true`.
+- `useBackLogicIgnorableChecks: false` — ignores that flag and closes all windows.
+- If the stack is empty, the method does nothing.
+
 ### Previous window policy
 ```csharp
 _localWindowsService.OpenWindow<SettingsWindow2>(
@@ -143,6 +159,7 @@ if (!_localWindowsService.IsOpened<MainMenuWindow>())
 If you need to close windows even when `IsBackLogicIgnorable = true`:
 ```csharp
 _localWindowsService.CloseWindow(useBackLogicIgnorableChecks: false);
+_localWindowsService.CloseAllWindows(useBackLogicIgnorableChecks: false);
 ```
 
 <a name="windows-lifecycle"></a>
@@ -165,8 +182,8 @@ public class MainMenuWindow : AWindow
 
 Window fields are configured in the inspector:
 - `IsPopup` — affects the behavior of `EPreviousWindowPolicy.Default`.
-- `IsBackLogicIgnorable` — can block `CloseWindow()` and `CloseToWindow()` under default checks.
-  `IsBackLogicIgnorable` is used to prevent `CloseWindow()` from closing critical windows.
+- `IsBackLogicIgnorable` — can block `CloseWindow()`, `CloseToWindow()`, and `CloseAllWindows()` under default checks.
+  `IsBackLogicIgnorable` is used to prevent `CloseWindow()` and `CloseAllWindows()` from closing critical windows.
   Mark key windows with this flag so they are ignored during standard closing.
   Examples of key windows: main menu, gameplay window.
 
@@ -329,5 +346,5 @@ Note: `OnClickAsObservable` is UniRx from the sample.
 ## 9) Common mistakes
 - Window services are not installed (no `LocalWindowsServiceInstaller` / `ProjectWindowsServiceInstaller`).
 - `DefaultAnimationsInstaller` is not connected while default animation parameters are enabled.
-- `CloseWindow()` does nothing because the window is marked `IsBackLogicIgnorable`.
+- `CloseWindow()`/`CloseAllWindows()` may do nothing if the top window is marked `IsBackLogicIgnorable`.
 - `OnOpen` is called on focus return — do not recreate state unless needed.
