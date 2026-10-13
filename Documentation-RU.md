@@ -22,20 +22,53 @@ Kobold UI — это оконная система для менеджмента
 
 <a name="quick-start"></a>
 ## 2) Быстрый старт
-Минимальные шаги:
+Сначала установите пакет и его зависимости. Выберите один из вариантов ниже. Каждый регистрирует prefab окон на Canvas; старые инсталлеры сервисов окон и параметров анимаций не нужны.
 
-1) **Поставить сервисы окон**
-   - В сцене: `LocalWindowsServiceInstaller` (в SceneContext).
-   - В проекте: `ProjectWindowsServiceInstaller` (в ProjectContext).
-   - `ProjectWindowsServiceInstaller` должен быть установлен в **ProjectContext** (обычно prefab в `Resources`).
-   - `LocalWindowsServiceInstaller` — в **SceneContext** конкретной сцены.
-
-2) **Зарегистрировать окна на Canvas**
-   - Сценовые окна — через installer сцены.
-   - Глобальные окна — через installer проекта, обычно с `DontDestroyOnLoad`.
-
-Пример регистрации окон в ScriptableObject‑инсталлере:
+### Без DI
+Создайте UI в MonoBehaviour или другом стартовом скрипте:
 ```csharp
+using KoboldUi.Composition;
+using UnityEngine;
+
+public class UiStartup : MonoBehaviour
+{
+    [SerializeField] private Canvas canvas;
+    [SerializeField] private MainMenuWindow mainMenuWindow;
+    [SerializeField] private SettingsWindow settingsWindow;
+
+    private UiBootstrap _ui;
+
+    private void Start()
+    {
+        var canvasInstance = Instantiate(canvas);
+        _ui = new UiBootstrapBuilder(canvasInstance, canvasInstance)
+            .RegisterWindow(mainMenuWindow)
+            .RegisterWindow(settingsWindow)
+            .Build();
+        _ui.Open<MainMenuWindow>();
+    }
+
+    private void OnDestroy() => _ui?.Dispose();
+}
+```
+
+`Build()` регистрирует prefab; первое действие с окном инициализирует их. При желании вызовите `ui.Initialize()` явно. Сервисы доступны через `ui.LocalWindows` и `ui.ProjectWindows`. Без DI контроллеру нужен публичный конструктор без аргументов или фабрика в `AddController`.
+
+Для глобальных окон сохраните Canvas при смене сцен и зарегистрируйте окна с `WindowScope.Project`:
+```csharp
+var projectUi = new UiBootstrapBuilder(projectCanvas, projectCanvas, WindowScope.Project)
+    .RegisterWindow(loadingWindow)
+    .Build();
+```
+
+### С Zenject
+Установите Zenject и добавьте `KOBOLD_ZENJECT_SUPPORT` в scripting define symbols проекта. В ScriptableObject-инсталлере `SceneContext`:
+```csharp
+using KoboldUi.Composition;
+using KoboldUi.Composition.Zenject;
+using UnityEngine;
+using Zenject;
+
 [CreateAssetMenu(fileName = nameof(MainMenuUiInstaller), menuName = "YourGame/MainMenuUiInstaller")]
 public class MainMenuUiInstaller : ScriptableObjectInstaller
 {
@@ -46,14 +79,21 @@ public class MainMenuUiInstaller : ScriptableObjectInstaller
     public override void InstallBindings()
     {
         var canvasInstance = Instantiate(canvas);
-        Container.BindWindowFromPrefab(canvasInstance, mainMenuWindow);
-        Container.BindWindowFromPrefab(canvasInstance, settingsWindow);
+        Container.BindKoboldUi(canvasInstance, WindowScope.Local)
+            .RegisterWindow(mainMenuWindow)
+            .RegisterWindow(settingsWindow)
+            .Build();
     }
 }
 ```
 
-Пример регистрации глобальных окон в ScriptableObject‑инсталлере:
+Для глобальных окон используйте инсталлер `ProjectContext` и постоянный Canvas:
 ```csharp
+using KoboldUi.Composition;
+using KoboldUi.Composition.Zenject;
+using UnityEngine;
+using Zenject;
+
 [CreateAssetMenu(fileName = nameof(ProjectUiInstaller), menuName = "YourGame/ProjectUiInstaller")]
 public class ProjectUiInstaller : ScriptableObjectInstaller
 {
@@ -64,21 +104,57 @@ public class ProjectUiInstaller : ScriptableObjectInstaller
     {
         var canvasInstance = Instantiate(canvas);
         DontDestroyOnLoad(canvasInstance);
-        Container.BindWindowFromPrefab(canvasInstance, loadingWindow);
+        Container.BindKoboldUi(canvasInstance, WindowScope.Project)
+            .RegisterWindow(loadingWindow)
+            .Build();
     }
 }
 ```
 
-3) **Открыть первое окно**
-   - В любом удобном для вас месте (контроллер, сервис, инициализация).
+### С VContainer
+Установите VContainer и добавьте `KOBOLD_VCONTAINER_SUPPORT` в scripting define symbols проекта. Зарегистрируйте локальные окна в `LifetimeScope.Configure`:
+```csharp
+using KoboldUi.Adapters.VContainer;
+using KoboldUi.Composition;
+using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
-Пример вызова:
+public class MainMenuUiScope : LifetimeScope
+{
+    [SerializeField] private Canvas canvas;
+    [SerializeField] private MainMenuWindow mainMenuWindow;
+    [SerializeField] private SettingsWindow settingsWindow;
+
+    protected override void Configure(IContainerBuilder builder)
+    {
+        var canvasInstance = Instantiate(canvas);
+        builder.RegisterKoboldUi(canvasInstance, WindowScope.Local)
+            .RegisterWindow(mainMenuWindow)
+            .RegisterWindow(settingsWindow)
+            .Build();
+    }
+}
+```
+
+Для глобальных окон сохраните `LifetimeScope` и Canvas при смене сцен и зарегистрируйте окна с `WindowScope.Project`:
+```csharp
+builder.RegisterKoboldUi(projectCanvas, WindowScope.Project)
+    .RegisterWindow(loadingWindow)
+    .Build();
+```
+
+Оба DI-пресета регистрируют нужный сервис окон и инициализируют окна, когда контейнер готов.
+
+Откройте локальное окно из контроллера или стартового сервиса:
 ```csharp
 public void ShowMainMenu()
 {
     _localWindowsService.OpenWindow<MainMenuWindow>();
 }
 ```
+
+Зависимости контроллеров, переопределения анимаций и переход с прежней версии описаны в [гайде по миграции DI](https://github.com/KienanUnique/KoboldUiFramework/wiki/1.x.x_to_2.0.0_migration).
 
 <a name="window-services"></a>
 ## 3) Сервисы окон и навигация
@@ -260,12 +336,9 @@ public class SettingsView : AUiAnimatedView
 - Если анимации не заданы, View будет просто `SetActive(true/false)`.
 
 Настройки анимаций:
-- **Default параметры**  
-  Берутся из `DefaultAnimationsInstaller` (единые на проект).  
-  Обычно устанавливается в **ProjectContext**.  
-  Обязательно подключить этот installer, если используете default.
-- **Custom параметры**  
-  Выключить “use default parameters” на конкретной анимации и задать свои параметры.
+- Fade, scale и slide имеют встроенные значения. Отдельный asset с настройками не нужен.
+- Для изменения параметров одного UI-контекста вызовите `.AddDefaultParameters(parameterAsset)` перед `.Build()`.
+- Для настройки одного prefab назначьте asset параметров на компоненте анимации.
 
 ### Ожидание завершения анимации
 `_needWaitAnimation` определяет, считается ли анимация частью перехода окна:
@@ -298,8 +371,7 @@ public class SettingsView : AUiAnimatedView
 - **AUiCollectionView.Appear/Disappear** — реализуются в элементе.
 
 ### Как использовать
-1) Добавьте компонент коллекции на View или на вложенный объект.  
-   Компонент должен находиться в иерархии окна/сцены, где есть Zenject‑контекст.
+1) Добавьте компонент коллекции на View или на вложенный объект.
 2) В инспекторе укажите:
    - `prefab` элемента,
    - `collectionContainer` (куда инстансить).
@@ -344,7 +416,8 @@ public class LevelItemView : AUiSimpleCollectionView
 
 <a name="common-mistakes"></a>
 ## 9) Частые ошибки
-- Сервис окон не установлен (нет `LocalWindowsServiceInstaller` / `ProjectWindowsServiceInstaller`).
-- Не подключен `DefaultAnimationsInstaller`, но в анимациях включен default.
+- Пресет UI не собран или prefab окна не зарегистрирован.
+- При использовании DI-пресета не задан соответствующий `KOBOLD_ZENJECT_SUPPORT` или `KOBOLD_VCONTAINER_SUPPORT`.
+- Без DI у контроллера есть зависимости в конструкторе, но нет фабрики в `AddController`.
 - `CloseWindow()`/`CloseAllWindows()` могут ничего не сделать, если верхнее окно помечено `IsBackLogicIgnorable`.
 - `OnOpen` вызывается и при возврате фокуса — не пересоздавайте данные без нужды.

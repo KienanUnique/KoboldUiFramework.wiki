@@ -1,12 +1,16 @@
 # Start Guide
 
-Example project: https://github.com/KienanUnique/KoboldUiStartGuideExample
+This guide uses Zenject. For setup without DI or with VContainer, see [Documentation](Documentation-EN#quick-start).
+
+Example project: https://github.com/KienanUnique/KoboldUiExample
 
 Installation is documented in the main repository README: [KoboldUiFramework README](https://github.com/KienanUnique/KoboldUiFramework).
 
 ## Step 0. Install the plugin
-Install Kobold UI in your project. Dependencies are assumed to be already installed and working.
-Installation link: [KoboldUiFramework README](https://github.com/KienanUnique/KoboldUiFramework).
+Install [release 2.0.0](https://github.com/KienanUnique/KoboldUiFramework/tree/release-2.0.0) through Unity Package Manager:
+`https://github.com/KienanUnique/KoboldUiFramework.git#release-2.0.0`.
+Install the dependencies from the [README](https://github.com/KienanUnique/KoboldUiFramework).
+For Zenject, add `KOBOLD_ZENJECT_SUPPORT` to the project's scripting define symbols.
 
 ---
 
@@ -16,6 +20,7 @@ Create a folder, for example `Assets/Scripts/MyFirstWindow`, and add 3 scripts.
 **MyFirstView.cs**
 ```csharp
 using KoboldUi.Element.View;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class MyFirstView : AUiAnimatedView
@@ -94,7 +99,8 @@ Create an installer and assign the Canvas and window prefab references via the i
 
 **MyFirstUiInstaller.cs**
 ```csharp
-using KoboldUi.Utils;
+using KoboldUi.Composition;
+using KoboldUi.Composition.Zenject;
 using UnityEngine;
 using Zenject;
 
@@ -107,7 +113,10 @@ public class MyFirstUiInstaller : ScriptableObjectInstaller
     public override void InstallBindings()
     {
         var canvasInstance = Instantiate(canvas);
-        Container.BindWindowFromPrefab(canvasInstance, myFirstWindow);
+        Container.BindKoboldUi(canvasInstance, WindowScope.Local)
+            .RegisterWindow(myFirstWindow)
+            .Build();
+        Container.BindInterfacesTo<MyFirstWindowStarter>().AsSingle().NonLazy();
     }
 }
 ```
@@ -116,30 +125,18 @@ public class MyFirstUiInstaller : ScriptableObjectInstaller
 
 ---
 
-## Step 5. Configure ProjectContext
-In the project:
-1) Create/open `ProjectContext`.
-2) Add installers:
-   - `ProjectWindowsServiceInstaller`
-   - `DefaultAnimationsInstaller`
-
-<img src="Images/StartGuide/start_guide_3.gif" width="1200" alt="Start guide step 3" />
+## Step 5. Configure the context
+This example uses only local windows. No `ProjectContext` or animation-default installer is needed. Create a `SceneContext` in the scene and add the `MyFirstUiInstaller` asset to its ScriptableObject installers.
 
 ---
 
-## Step 6. Attach installers in SceneContext
-In the scene:
-1) Add `SceneContext`.
-2) In `SceneContext` add:
-   - `LocalWindowsServiceInstaller`
-   - `MyFirstUiInstaller`
-
-<img src="Images/StartGuide/start_guide_4.gif" width="1200" alt="Start guide step 4" />
+## Step 6. Check the scene
+Keep an `EventSystem` in the scene and assign the Canvas and window prefabs in `MyFirstUiInstaller`.
 
 ---
 
 ## Step 7. Open the window for verification
-Add a simple starter class and register it in the installer.
+Add a simple starter class. Step 4 already registers it in the installer.
 
 **MyFirstWindowStarter.cs**
 ```csharp
@@ -160,11 +157,6 @@ public class MyFirstWindowStarter : IInitializable
         _localWindowsService.OpenWindow<MyFirstWindow>();
     }
 }
-```
-
-Add to `MyFirstUiInstaller`:
-```csharp
-Container.BindInterfacesTo<MyFirstWindowStarter>().AsSingle().NonLazy();
 ```
 
 ---

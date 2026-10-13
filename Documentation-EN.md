@@ -22,20 +22,53 @@ Kobold UI is a window system for managing UI windows.
 
 <a name="quick-start"></a>
 ## 2) Quick start
-Minimal steps:
+Install the package and its dependencies first. Choose one setup below. Each registers window prefabs on a Canvas; you do not need the old window-service or animation-default installers.
 
-1) **Install window services**
-   - In the scene: `LocalWindowsServiceInstaller` (in SceneContext).
-   - In the project: `ProjectWindowsServiceInstaller` (in ProjectContext).
-   - `ProjectWindowsServiceInstaller` should be installed in **ProjectContext** (usually a prefab in `Resources`).
-   - `LocalWindowsServiceInstaller` — in the **SceneContext** of a specific scene.
-
-2) **Register windows on a Canvas**
-   - Scene windows — via a scene installer.
-   - Global windows — via a project installer, usually with `DontDestroyOnLoad`.
-
-Example of registering windows in a ScriptableObject installer:
+### Without DI
+Create the UI from a MonoBehaviour or another startup script:
 ```csharp
+using KoboldUi.Composition;
+using UnityEngine;
+
+public class UiStartup : MonoBehaviour
+{
+    [SerializeField] private Canvas canvas;
+    [SerializeField] private MainMenuWindow mainMenuWindow;
+    [SerializeField] private SettingsWindow settingsWindow;
+
+    private UiBootstrap _ui;
+
+    private void Start()
+    {
+        var canvasInstance = Instantiate(canvas);
+        _ui = new UiBootstrapBuilder(canvasInstance, canvasInstance)
+            .RegisterWindow(mainMenuWindow)
+            .RegisterWindow(settingsWindow)
+            .Build();
+        _ui.Open<MainMenuWindow>();
+    }
+
+    private void OnDestroy() => _ui?.Dispose();
+}
+```
+
+`Build()` registers the prefabs; the first window operation initializes them. You can call `ui.Initialize()` explicitly instead. Access the services through `ui.LocalWindows` and `ui.ProjectWindows`. Without DI, controllers need a public parameterless constructor or an `AddController` factory.
+
+For project-wide windows, keep the Canvas alive across scenes and register with `WindowScope.Project`:
+```csharp
+var projectUi = new UiBootstrapBuilder(projectCanvas, projectCanvas, WindowScope.Project)
+    .RegisterWindow(loadingWindow)
+    .Build();
+```
+
+### With Zenject
+Install Zenject and add `KOBOLD_ZENJECT_SUPPORT` to the project's scripting define symbols. In a `SceneContext` ScriptableObject installer:
+```csharp
+using KoboldUi.Composition;
+using KoboldUi.Composition.Zenject;
+using UnityEngine;
+using Zenject;
+
 [CreateAssetMenu(fileName = nameof(MainMenuUiInstaller), menuName = "YourGame/MainMenuUiInstaller")]
 public class MainMenuUiInstaller : ScriptableObjectInstaller
 {
@@ -46,14 +79,21 @@ public class MainMenuUiInstaller : ScriptableObjectInstaller
     public override void InstallBindings()
     {
         var canvasInstance = Instantiate(canvas);
-        Container.BindWindowFromPrefab(canvasInstance, mainMenuWindow);
-        Container.BindWindowFromPrefab(canvasInstance, settingsWindow);
+        Container.BindKoboldUi(canvasInstance, WindowScope.Local)
+            .RegisterWindow(mainMenuWindow)
+            .RegisterWindow(settingsWindow)
+            .Build();
     }
 }
 ```
 
-Example of registering global windows in a ScriptableObject installer:
+For global windows, use a `ProjectContext` installer and a persistent Canvas:
 ```csharp
+using KoboldUi.Composition;
+using KoboldUi.Composition.Zenject;
+using UnityEngine;
+using Zenject;
+
 [CreateAssetMenu(fileName = nameof(ProjectUiInstaller), menuName = "YourGame/ProjectUiInstaller")]
 public class ProjectUiInstaller : ScriptableObjectInstaller
 {
@@ -64,21 +104,57 @@ public class ProjectUiInstaller : ScriptableObjectInstaller
     {
         var canvasInstance = Instantiate(canvas);
         DontDestroyOnLoad(canvasInstance);
-        Container.BindWindowFromPrefab(canvasInstance, loadingWindow);
+        Container.BindKoboldUi(canvasInstance, WindowScope.Project)
+            .RegisterWindow(loadingWindow)
+            .Build();
     }
 }
 ```
 
-3) **Open the first window**
-   - Wherever it is convenient (controller, service, initialization).
+### With VContainer
+Install VContainer and add `KOBOLD_VCONTAINER_SUPPORT` to the project's scripting define symbols. Register local windows in `LifetimeScope.Configure`:
+```csharp
+using KoboldUi.Adapters.VContainer;
+using KoboldUi.Composition;
+using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
-Example call:
+public class MainMenuUiScope : LifetimeScope
+{
+    [SerializeField] private Canvas canvas;
+    [SerializeField] private MainMenuWindow mainMenuWindow;
+    [SerializeField] private SettingsWindow settingsWindow;
+
+    protected override void Configure(IContainerBuilder builder)
+    {
+        var canvasInstance = Instantiate(canvas);
+        builder.RegisterKoboldUi(canvasInstance, WindowScope.Local)
+            .RegisterWindow(mainMenuWindow)
+            .RegisterWindow(settingsWindow)
+            .Build();
+    }
+}
+```
+
+For global windows, keep the `LifetimeScope` and Canvas alive across scenes and register with `WindowScope.Project`:
+```csharp
+builder.RegisterKoboldUi(projectCanvas, WindowScope.Project)
+    .RegisterWindow(loadingWindow)
+    .Build();
+```
+
+Both DI presets bind the matching window service and initialize windows when their container is ready.
+
+Open a local window from a controller or startup service:
 ```csharp
 public void ShowMainMenu()
 {
     _localWindowsService.OpenWindow<MainMenuWindow>();
 }
 ```
+
+See [DI migration](https://github.com/KienanUnique/KoboldUiFramework/wiki/1.x.x_to_2.0.0_migration) for controller dependencies, animation overrides, and upgrade details.
 
 <a name="window-services"></a>
 ## 3) Window services and navigation
@@ -260,12 +336,9 @@ Usage through `AUiAnimatedView`:
 - If animations are not set, the View will simply `SetActive(true/false)`.
 
 Animation settings:
-- **Default parameters**  
-  Taken from `DefaultAnimationsInstaller` (project-wide).  
-  Usually installed in **ProjectContext**.  
-  Make sure this installer is set up if you use default settings.
-- **Custom parameters**  
-  Disable “use default parameters” on a specific animation and set your own values.
+- Fade, scale, and slide have built-in defaults. No defaults asset is required.
+- To change defaults for one UI scope, call `.AddDefaultParameters(parameterAsset)` before `.Build()`.
+- To customize one prefab, assign its parameter asset on the animation component.
 
 ### Waiting for animation completion
 `_needWaitAnimation` defines whether the animation is treated as part of the window transition:
@@ -298,8 +371,7 @@ Basic item methods:
 - **AUiCollectionView.Appear/Disappear** — implemented by the item itself.
 
 ### How to use
-1) Add the collection component on the View or a child object.  
-   The component must live in the window/scene hierarchy that has a Zenject context.
+1) Add the collection component on the View or a child object.
 2) In the inspector set:
    - item `prefab`,
    - `collectionContainer` (where to instantiate).
@@ -344,7 +416,8 @@ Note: `OnClickAsObservable` is UniRx from the sample.
 
 <a name="common-mistakes"></a>
 ## 9) Common mistakes
-- Window services are not installed (no `LocalWindowsServiceInstaller` / `ProjectWindowsServiceInstaller`).
-- `DefaultAnimationsInstaller` is not connected while default animation parameters are enabled.
+- The UI preset was not built, or the window prefab was not registered.
+- The matching `KOBOLD_ZENJECT_SUPPORT` or `KOBOLD_VCONTAINER_SUPPORT` define is missing when using a DI preset.
+- Without DI, a controller has constructor dependencies but no `AddController` factory.
 - `CloseWindow()`/`CloseAllWindows()` may do nothing if the top window is marked `IsBackLogicIgnorable`.
 - `OnOpen` is called on focus return — do not recreate state unless needed.
