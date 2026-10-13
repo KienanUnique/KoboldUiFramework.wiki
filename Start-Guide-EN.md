@@ -2,7 +2,7 @@
 
 This guide uses Zenject. For setup without DI or with VContainer, see [Documentation](Documentation-EN#quick-start).
 
-Example project: https://github.com/KienanUnique/KoboldUiExample
+Example project: https://github.com/KienanUnique/KoboldUiStartGuideExample
 
 Installation is documented in the main repository README: [KoboldUiFramework README](https://github.com/KienanUnique/KoboldUiFramework).
 

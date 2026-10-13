@@ -2,7 +2,7 @@
 
 В этом гайде используется Zenject. Настройка без DI и с VContainer описана в [документации](Documentation-RU#quick-start).
 
-Пример проекта: https://github.com/KienanUnique/KoboldUiExample
+Пример проекта: https://github.com/KienanUnique/KoboldUiStartGuideExample
 
 Установка описана в README основного репозитория: [KoboldUiFramework](https://github.com/KienanUnique/KoboldUiFramework).
 
